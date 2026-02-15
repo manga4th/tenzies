@@ -1,0 +1,102 @@
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+}
+
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-auto-rows: 120px;
+  gap: 20px;
+  max-width: 650px; 
+}
+
+
+.name-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-auto-rows: 50px;
+  gap: 15px;
+  max-width: 650px;
+  justify-items: center;
+}
+
+
+.logo-btn {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #1e1e1e;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.logo-btn img {
+  width: 100%;
+  display: block;
+}
+
+
+.logo-btn:hover:not(.matched):not(:disabled) {
+  transform: scale(1.08);
+  border-color: #ffd700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+
+.logo-btn.selected {
+  border-color: yellow;
+}
+
+.logo-btn.matched {
+  border-color: limegreen;
+  box-shadow: 0 0 10px limegreen;
+}
+
+
+.name-btn {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 2px solid #444;
+  background: #222;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+
+
+.name-btn:hover:not(.matched):not(:disabled) {
+  background: #333;
+  transform: scale(1.05);
+  border-color: #ffd700;
+}
+
+
+.name-btn.matched {
+  border-color: limegreen;
+  background: #0f3d0f;
+  color: #c0ffc0;
+  cursor: default;
+  transform: scale(1);
+}
+
+
+.name-btn.wrong {
+  background: #660000;
+  border-color: red;
+  animation: shake 0.3s;
+}
+
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
